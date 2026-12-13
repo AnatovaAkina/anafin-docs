@@ -65,6 +65,11 @@ string connectionState()
     return "DISCONNECTED";
 }
 
+integer wearerMenuLocked()
+{
+    return attached && getPar("anafin_rlv_detach", "UNKNOWN") == "n";
+}
+
 // Send an operation and its payload to the pairing script.
 sendCall(string operation)
 {
@@ -168,7 +173,7 @@ default
     // Only the object owner can open the pairing controls.
     touch_start(integer count)
     {
-        if (llDetectedKey(0) == llGetOwner())
+        if (llDetectedKey(0) == llGetOwner() && !wearerMenuLocked())
         {
             // Read the latest published state rather than keeping a local copy.
             llDialog(
@@ -203,6 +208,11 @@ default
             return;
         }
         if (channel != dialogChannel || id != llGetOwner()) return;
+        if (wearerMenuLocked())
+        {
+            enteringWearer = FALSE;
+            return;
+        }
         if (enteringWearer)
         {
             // Submit the wearer UUID from the manual-pairing textbox.
