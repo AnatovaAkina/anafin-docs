@@ -590,3 +590,9 @@ The update object and Anafin must have the same owner. Your settings stay saved 
 Anafin reports missing required scripts in chat. If the update is incomplete, check the update
 object's contents and retry. A running script may still be an older version.
 Afterward, test Anafin to check that it works as expected.
+
+----------------------------------------------------------
+    More Documentation
+----------------------------------------------------------
+
+For more documentation: https://anatovaakina.github.io/anafin-docs/
